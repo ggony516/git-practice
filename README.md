@@ -1,3 +1,2 @@
-# Git Practice
-name : "yhj!"
-date : 20260911
+#Git practice 1029
+#add practice
