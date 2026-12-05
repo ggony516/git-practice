@@ -1,5 +1,5 @@
 name: Create Issue on Push
-on: push
+on: workflow_dispatch #push 인데 실습 위해서 바꿔놓음
 permissions:
   issues: write
 jobs:
