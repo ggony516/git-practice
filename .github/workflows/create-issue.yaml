@@ -1,0 +1,25 @@
+name: Create Issue on Push
+on: push
+permissions:
+  issues: write
+jobs:
+  create-issue:
+    runs-on: ubuntu-latest
+
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BRANCH: ${{ github.ref_name }}
+      ACTOR: ${{ github.actor }}
+      SHA: ${{ github.sha }}
+      RUN_ID: ${{ github.run_id }}
+
+    steps:
+      # 1. GitHub CLI 사용
+      - name: Create Issue with GitHub CLI
+        run: |
+          gh api \
+            --method POST \
+            "repos/$GITHUB_REPOSITORY/issues" \
+            -f title="Push on $BRANCH by $ACTOR" \
+            -f body="Commit: $SHA / Run ID: $RUN_ID" \
+            --jq '.html_url'
