@@ -1,0 +1,11 @@
+name: YAML error
+on: push
+
+defaults: &default_runner
+  runs-on: ubuntu-latest
+
+jobs:
+  run:
+    <<: *default_runner
+    steps:
+      - run: echo "YAML Syntax Error"
