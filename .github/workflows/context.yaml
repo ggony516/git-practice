@@ -1,0 +1,21 @@
+name: Contexts
+on: push
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.actor }}"
+      - name: GitHub Context
+        run: |
+          echo "Run ID: ${{ github.run_id }}"
+          echo "Repository: ${{ github.repository }}"
+          echo "Repository owner: ${{ github.repository_owner }}"
+          echo "Workspace: ${{ github.workspace }}"
+          echo "Event: ${{ github.event_name }}"
+      - name: Runner Context
+        run: |
+          echo "Name: ${{ runner.name }}"
+          echo "OS: ${{ runner.os }}"
+          echo "Arch: ${{ runner.arch }}"
+          echo "Temp: ${{ runner.temp }}"
+          echo "Tool cache: ${{ runner.tool_cache }}"
